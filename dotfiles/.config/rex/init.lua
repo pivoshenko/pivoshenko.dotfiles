@@ -36,6 +36,10 @@ rex.bind("ctrl+b>ctrl+j", "pane.move", { direction = "down" })
 rex.bind("ctrl+b>ctrl+k", "pane.move", { direction = "up" })
 rex.bind("ctrl+b>ctrl+l", "pane.move", { direction = "right" })
 
+-- Rex has no next or previous agent action, so Herdr's agent keys open the activity picker
+rex.bind("ctrl+b>ctrl+p", "pane.view_activity")
+rex.bind("ctrl+b>ctrl+n", "pane.view_activity")
+
 rex.bind("ctrl+b>ctrl+r", "client.config.reload")
 
 -- == Herdr App ==

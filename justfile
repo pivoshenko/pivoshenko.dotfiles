@@ -50,6 +50,7 @@ install-macos-defaults:
     defaults write com.superlogical.rex Workspace.terminalUsesDisplayP3 -bool false
     defaults write com.superlogical.rex Workspace.tabIconColorMode -string always
     defaults write com.superlogical.rex Workspace.shellIconTheme -string theme
+    defaults write com.superlogical.rex Workspace.sidebarShowsActivity -bool true
 
 link-vault:
     ln -sfn "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Vault" ~/Vault

@@ -104,7 +104,7 @@ Config: [`dotfiles/.config/herdr/config.toml`](dotfiles/.config/herdr/config.tom
 
 ### Agent Workspace - Rex
 
-[Rex](https://rex.superlogical.com) is the other place my sessions live: tabs, panes, and agents in one native window, with the same keybindings as Herdr: the TUI's `ctrl+b` prefix and the desktop app's `cmd` shortcuts. Config: [`dotfiles/.config/rex/init.lua`](dotfiles/.config/rex/init.lua). The terminal font, size, color space, and colored tab icons are set by `just install-macos-defaults`. Color space matters: with Display P3 on, Rex reads the sRGB palette as P3 and oversaturates it. The theme is the one manual step - import [`dotfiles/.config/ghostty/themes/morok.conf`](dotfiles/.config/ghostty/themes/morok.conf) in Rex's appearance settings.
+[Rex](https://rex.superlogical.com) is the other place my sessions live: tabs, panes, and agents in one native window, with the same keybindings as Herdr: the TUI's `ctrl+b` prefix and the desktop app's `cmd` shortcuts. Config: [`dotfiles/.config/rex/init.lua`](dotfiles/.config/rex/init.lua). The terminal font, size, color space, colored tab icons, and the activity sidebar (which agents are working, blocked, or done) are set by `just install-macos-defaults`. Rex's Claude Code `SessionStart` hook lives in the tracked [`settings.json`](dotfiles/.claude/settings.json), so redeploying keeps it - add it there rather than running `rex skill setup`, whose edit the next deploy would overwrite. Color space matters: with Display P3 on, Rex reads the sRGB palette as P3 and oversaturates it. The theme is the one manual step - import [`dotfiles/.config/ghostty/themes/morok.conf`](dotfiles/.config/ghostty/themes/morok.conf) in Rex's appearance settings.
 
 ## macOS
 
