@@ -104,7 +104,7 @@ Config: [`dotfiles/.config/herdr/config.toml`](dotfiles/.config/herdr/config.tom
 
 ### Agent Workspace - Rex
 
-[Rex](https://rex.superlogical.com) is the other place my sessions live: tabs, panes, and agents in one native window, with the same keybindings as Herdr: the TUI's `ctrl+b` prefix and the desktop app's `cmd` shortcuts. Config: [`dotfiles/.config/rex/init.lua`](dotfiles/.config/rex/init.lua), which also defines three layouts - Lazygit in a floating pane (`ctrl+b ctrl+g`), Zed in the current directory (`ctrl+b ctrl+e`), and a dev tab with Claude, a shell, and Lazygit (`ctrl+b ctrl+d`). The terminal font, size, color space, and colored tab icons are set by `just install-macos-defaults`. Color space matters: with Display P3 on, Rex reads the sRGB palette as P3 and oversaturates it. The theme is the one manual step - import [`dotfiles/.config/ghostty/themes/morok.conf`](dotfiles/.config/ghostty/themes/morok.conf) in Rex's appearance settings.
+[Rex](https://rex.superlogical.com) is the other place my sessions live: tabs, panes, and agents in one native window, with the same keybindings as Herdr: the TUI's `ctrl+b` prefix and the desktop app's `cmd` shortcuts. Config: [`dotfiles/.config/rex/init.lua`](dotfiles/.config/rex/init.lua). The terminal font, size, color space, and colored tab icons are set by `just install-macos-defaults`. Color space matters: with Display P3 on, Rex reads the sRGB palette as P3 and oversaturates it. The theme is the one manual step - import [`dotfiles/.config/ghostty/themes/morok.conf`](dotfiles/.config/ghostty/themes/morok.conf) in Rex's appearance settings.
 
 ## macOS
 

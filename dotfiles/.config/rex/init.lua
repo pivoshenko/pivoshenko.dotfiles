@@ -1,69 +1,3 @@
--- == Layouts ==
-
-local shell = "com.superlogical.terminal.shell"
-
--- The focused pane's directory, so a layout opens in the project you are in. OSC 7 reports a file:// URL
-local function pane_cwd(ctx)
-  if not ctx.block_id then
-    return nil
-  end
-  local r = rex.call("com.superlogical.terminal.pwd", { session_id = ctx.session_id, block_id = ctx.block_id, args = {} })
-  if not r or not r.pwd then
-    return nil
-  end
-  return (r.pwd:gsub("^file://[^/]*", ""))
-end
-
-local function block(cwd, command)
-  return rex.layout.block{ flavor = shell, options = { cwd = cwd, command = command } }
-end
-
-local function check(result, err)
-  if err ~= nil then
-    error(err, 0)
-  end
-  return result
-end
-
-rex.action{
-  name = "lazygit",
-  title = "Open Lazygit",
-  run = function(ctx)
-    check(rex.session.new_layer{
-      session_id = ctx.session_id,
-      bounds = { 0.1, 0.1, 0.8, 0.8 },
-      focus = true,
-      layout = block(pane_cwd(ctx), { "lazygit" }),
-    })
-  end,
-}
-
-rex.action{
-  name = "zed",
-  title = "Open Zed Here",
-  run = function(ctx)
-    local r = rex.exec({ "zed", pane_cwd(ctx) or "." })
-    if not r.ok then
-      error(r.stderr, 0)
-    end
-  end,
-}
-
-rex.action{
-  name = "dev_layout",
-  title = "Open Dev Layout",
-  run = function(ctx)
-    local cwd = pane_cwd(ctx)
-    check(rex.session.new_window{
-      session_id = ctx.session_id,
-      window_label = "dev",
-      layout = rex.layout.horizontal(0.6,
-        block(cwd, { "claude" }),
-        rex.layout.vertical(0.5, block(cwd), block(cwd, { "lazygit" }))),
-    })
-  end,
-}
-
 -- == Herdr Prefix ==
 
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
@@ -101,10 +35,6 @@ rex.bind("ctrl+b>ctrl+h", "pane.move", { direction = "left" })
 rex.bind("ctrl+b>ctrl+j", "pane.move", { direction = "down" })
 rex.bind("ctrl+b>ctrl+k", "pane.move", { direction = "up" })
 rex.bind("ctrl+b>ctrl+l", "pane.move", { direction = "right" })
-
-rex.bind("ctrl+b>ctrl+g", "lazygit")
-rex.bind("ctrl+b>ctrl+e", "zed")
-rex.bind("ctrl+b>ctrl+d", "dev_layout")
 
 rex.bind("ctrl+b>ctrl+r", "client.config.reload")
 
