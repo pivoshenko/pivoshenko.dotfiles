@@ -46,7 +46,10 @@ install-macos-defaults:
     defaults write io.tailscale.ipn.macsys HideDockIcon -bool true
     defaults write io.tailscale.ipn.macsys TailscaleStartOnLogin -bool true
     defaults write com.superlogical.rex Workspace.terminalFontName -string 'JetBrainsMono Nerd Font'
+    defaults write com.superlogical.rex Workspace.terminalFontPointSize -int 17
     defaults write com.superlogical.rex Workspace.terminalUsesDisplayP3 -bool false
+    defaults write com.superlogical.rex Workspace.tabIconColorMode -string always
+    defaults write com.superlogical.rex Workspace.shellIconTheme -string theme
 
 link-vault:
     ln -sfn "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Vault" ~/Vault
