@@ -45,6 +45,8 @@ install-macos-defaults:
     defaults write org.herf.Flux location -string "51.508530,-0.125740"
     defaults write io.tailscale.ipn.macsys HideDockIcon -bool true
     defaults write io.tailscale.ipn.macsys TailscaleStartOnLogin -bool true
+    defaults write com.superlogical.rex Workspace.terminalFontName -string 'JetBrainsMono Nerd Font'
+    defaults write com.superlogical.rex Workspace.terminalUsesDisplayP3 -bool false
 
 link-vault:
     ln -sfn "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Vault" ~/Vault

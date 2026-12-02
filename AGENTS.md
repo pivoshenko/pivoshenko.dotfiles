@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `just install` - full bootstrap (brew bundle, both dotdrop profiles, Fisher plugins, `bat` cache, vault symlink, macOS app defaults)
 - `just install-dotfiles` - deploy the `default` and `me` profiles with `--force`; this is the verification step after any change under `dotfiles/`
-- `just install-macos-defaults` - `defaults write` for apps configured only through their preferences plist (f.lux, Tailscale). Keys are written one by one rather than importing a whole plist, which would carry window frames, update timestamps, and device IDs
+- `just install-macos-defaults` - `defaults write` for apps configured only through their preferences plist (f.lux, Tailscale, Rex). Keys are written one by one rather than importing a whole plist, which would carry window frames, update timestamps, and device IDs
 - `just install-brew-packages` - `brew bundle` plus `brew bundle cleanup --force`, so removing a line from `Brewfile` uninstalls the package
 - `just format` / `just lint` - Ruff and ty over the Python files, `fish_indent` over the tracked fish files.
 
@@ -47,7 +47,7 @@ Consequences when touching theming:
 
 - A palette change upstream is re-vendored by hand: copy the new `morok` files over, and edit the inlined blocks in place
 - lazygit reads `authorColors` at `gui.theme.authorColors`; `gui.authorColors` is the wrong path
-- Apps that own their own settings store stay manual: Obsidian, Telegram, Discord/Vesktop, Stylus, Chrome, Rectangle, Spotify. `README.md` documents each
+- Apps that own their own settings store stay manual: Obsidian, Telegram, Discord/Vesktop, Stylus, Chrome, Rectangle, Spotify, Rex (imports the Ghostty `morok.conf`). `README.md` documents each
 
 ### Plugin Manifests
 

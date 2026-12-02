@@ -34,7 +34,7 @@ Everything is managed with [dotdrop](https://github.com/deadc0de6/dotdrop) and d
 just install
 ```
 
-That runs `brew bundle`, deploys both dotdrop profiles, bootstraps Fisher and the fish plugins, builds the `bat` theme cache, links the vault, and writes the f.lux and Tailscale preferences with `defaults write`. Need only one part? Every step is its own recipe - run `just` on its own to see them.
+That runs `brew bundle`, deploys both dotdrop profiles, bootstraps Fisher and the fish plugins, builds the `bat` theme cache, links the vault, and writes the f.lux, Tailscale, and Rex preferences with `defaults write`. Need only one part? Every step is its own recipe - run `just` on its own to see them.
 
 Three files stay untracked and have to be created by hand on a new machine:
 
@@ -43,7 +43,7 @@ Three files stay untracked and have to be created by hand on a new machine:
 - `~/.config/fish/.secrets.fish` - tokens and keys
 
 > [!NOTE]
-> A few things still want a manual step, because the app owns its own settings store rather than reading a file: **Telegram** and **Discord** (theme installs through the app's UI), **Obsidian** (theme picked in appearance settings), **Chrome** (theme loaded as an unpacked extension), and **Stylus** and **Rectangle** (import the exported JSON). The relevant sections below spell out what to do.
+> A few things still want a manual step, because the app owns its own settings store rather than reading a file: **Telegram** and **Discord** (theme installs through the app's UI), **Obsidian** (theme picked in appearance settings), **Chrome** (theme loaded as an unpacked extension), **Stylus** and **Rectangle** (import the exported JSON), and **Rex** (theme imported from the Ghostty file). The relevant sections below spell out what to do.
 
 ## Terminal - Ghostty
 
@@ -101,6 +101,10 @@ Skills, MCPs, and instructions (the global `CLAUDE.md` / `AGENTS.md` rules) are 
 [Herdr](https://herdr.dev) is the daemon my agents run on. It keeps real terminal sessions open in the background, so a long task survives the lid closing or the network dropping and is still there when I come back. It drives several agents across workspaces at once and shows at a glance which ones are working, blocked, or idle.
 
 Config: [`dotfiles/.config/herdr/config.toml`](dotfiles/.config/herdr/config.toml), desktop app: [`dotfiles/.config/herdr-app`](dotfiles/.config/herdr-app). On a new machine, select the app layout once with `herdr-app do layout.switch '{"name":"main-plain"}'`.
+
+### Agent Workspace - Rex
+
+[Rex](https://rex.superlogical.com) is the other place my sessions live: tabs, panes, and agents in one native window, with keybindings mirroring Herdr's `ctrl+b` prefix. Config: [`dotfiles/.config/rex/init.lua`](dotfiles/.config/rex/init.lua). The terminal font and color space are set by `just install-macos-defaults`. Color space matters: with Display P3 on, Rex reads the sRGB palette as P3 and oversaturates it. The theme is the one manual step - import [`dotfiles/.config/ghostty/themes/morok.conf`](dotfiles/.config/ghostty/themes/morok.conf) in Rex's appearance settings.
 
 ## macOS
 

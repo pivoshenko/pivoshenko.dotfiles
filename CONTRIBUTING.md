@@ -69,7 +69,7 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just install-brew-packages` | Installs and upgrades every package in the `Brewfile`, then drops anything no longer listed |
 | `just install-dotfiles` | Deploys both dotdrop profiles (`default` and `me`) from `dotdrop.config.yaml` with `--force` |
 | `just install-fish-plugins` | Bootstraps Fisher if it is missing, then syncs the fish plugins |
-| `just install-macos-defaults` | Writes the f.lux and Tailscale preferences with `defaults write`; restart the app to pick them up |
+| `just install-macos-defaults` | Writes the f.lux, Tailscale, and Rex preferences with `defaults write`; restart the app to pick them up |
 | `just build-bat-cache` | Rebuilds the `bat` theme cache so the vendored themes are picked up |
 | `just link-vault` | Symlinks the iCloud Obsidian vault to `~/Vault` |
 | `just format` | Applies Ruff's autofixes and formatting to the Python files, and `fish_indent` to the fish files |
