@@ -74,7 +74,7 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just link-vault` | Symlinks the iCloud Obsidian vault to `~/Vault` |
 | `just format` | Applies Ruff's autofixes and formatting to the Python files, and `fish_indent` to the fish files |
 | `just lint` | Checks the Python files with Ruff and ty, and the fish files with `fish_indent --check`, without changing anything |
-| `just audit` | Checks the dependencies for known vulnerabilities (uv) |
+| `just audit` | Checks the dependencies for known vulnerabilities (uv) and the git history for leaked secrets (betterleaks). Known false positives are listed in `.betterleaksignore`, new ones take an inline `betterleaks:allow` comment |
 | `just test` | Runs the pytest suite under `tests/` with coverage |
 | `just check` | Runs `lint`, `audit`, then `test` |
 | `just update` | Upgrades `uv.lock`, then realigns the `pyproject.toml` constraints to it with uv-upsync |
