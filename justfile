@@ -1,8 +1,11 @@
 default:
     @just --list
 
-audit:
+audit: audit-leaks
     uv audit --preview-features audit-command
+
+audit-leaks:
+    betterleaks git . --no-banner --redact
 
 build-bat-cache:
     bat cache --build
