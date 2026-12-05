@@ -1,6 +1,16 @@
 default:
     @just --list
 
+check: lint audit test
+
+format: format-py format-fish
+
+install: install-brew-packages install-dotfiles install-fish-plugins build-bat-cache link-vault install-macos-defaults
+
+lint: lint-py lint-fish
+
+refresh: install update format check
+
 audit: audit-leaks
     uv audit --preview-features audit-command
 
@@ -10,18 +20,12 @@ audit-leaks:
 build-bat-cache:
     bat cache --build
 
-check: lint audit test
-
-format: format-py format-fish
-
 format-fish:
     git ls-files '*.fish' | xargs fish_indent --write
 
 format-py:
     uv run ruff check --fix .
     uv run ruff format .
-
-install: install-brew-packages install-dotfiles install-fish-plugins build-bat-cache link-vault install-macos-defaults
 
 install-brew-packages:
     brew bundle --force --upgrade
@@ -58,16 +62,12 @@ install-macos-defaults:
 link-vault:
     ln -sfn "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Vault" ~/Vault
 
-lint: lint-py lint-fish
-
 lint-fish:
     git ls-files '*.fish' | xargs fish_indent --check
 
 lint-py:
     uv run ruff check .
     uv run ty check .
-
-refresh: install update format check
 
 test:
     uv run pytest .
