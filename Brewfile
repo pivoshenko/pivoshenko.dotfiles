@@ -59,6 +59,7 @@ brew 'redis'
 
 # == Command-Line Tools ==
 brew 'bat'
+brew 'betterleaks'
 brew 'bottom'
 brew 'cargo-deny'
 brew 'curl'
