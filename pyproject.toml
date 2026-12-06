@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "pivoshenko.dotfiles"
 readme = "README.md"
 requires-python = ">=3.14"
+authors = [{ name = "Volodymyr Pivoshenko", email = "contact@pivoshenko.dev" }]
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.13",
@@ -43,7 +44,6 @@ lint.ignore = [
   "INP001",
   "T201",
 ]
-# IPython configs patch prompt_toolkit internals through untyped callbacks
 lint.per-file-ignores."dotfiles/**" = ["ANN", "SLF001"]
 lint.per-file-ignores."tests/**" = ["INP001", "PLR2004", "S101", "SLF001"]
 lint.isort.force-single-line = true
