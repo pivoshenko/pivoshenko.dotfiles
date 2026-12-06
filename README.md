@@ -47,7 +47,7 @@ Three files stay untracked and have to be created by hand on a new machine:
 
 ## Terminal - Ghostty
 
-[Ghostty](https://ghostty.org) is a fast, GPU-accelerated, native macOS terminal from Mitchell Hashimoto. It's the first terminal in years that feels designed rather than accreted. No perceptible latency, and a config format that reads cleanly. Config: [`dotfiles/.config/ghostty`](dotfiles/.config/ghostty).
+[Ghostty](https://ghostty.org) is a fast, GPU-accelerated, native macOS terminal from Mitchell Hashimoto. It has no perceptible input latency, and its config is plain `key = value` lines. Config: [`dotfiles/.config/ghostty`](dotfiles/.config/ghostty).
 
 ## Shell - Fish
 
@@ -59,9 +59,9 @@ Prompt is [Starship](https://starship.rs): one binary, one TOML file, works in e
 
 The tools I reach for every day, all configured under [`.config/`](dotfiles/.config):
 
-- [Bat](https://github.com/sharkdp/bat) - `cat` with syntax highlighting and git gutters. Hard to go back once you've used it
+- [Bat](https://github.com/sharkdp/bat) - `cat` with syntax highlighting and git gutters
 - [Bottom](https://github.com/ClementTsang/bottom) - `htop` rethought: keyboard-driven, themable, readable on a wide monitor
-- [Delta](https://github.com/dandavison/delta) - makes `git diff` pleasant to read instead of a squinting exercise
+- [Delta](https://github.com/dandavison/delta) - syntax highlighting and word-level change markers for `git diff`
 - [Eza](https://github.com/eza-community/eza) - a modern `ls` with icons, git status, and a tree mode that handles big repositories fine
 - [Fastfetch](https://github.com/fastfetch-cli/fastfetch) - fast, configurable, JSONC-driven system fetch
 - [Fd](https://github.com/sharkdp/fd) - `find` with sane defaults and far less typing
@@ -78,7 +78,7 @@ The full list of installed CLI tools is in the [`Brewfile`](Brewfile).
 
 ### Editor - Helix
 
-[Helix](https://helix-editor.com) is my primary CLI editor, and I keep moving more day-to-day work into it. Its selection-first modal model (selection then action, à la Kakoune) clicked for me in a way Vim's verb-object grammar never quite did. Multiple cursors and tree-sitter selections feel native rather than bolted on, and LSP works without a plugin scavenger hunt. Config: [`dotfiles/.config/helix`](dotfiles/.config/helix).
+[Helix](https://helix-editor.com) is my primary CLI editor, and I keep moving more day-to-day work into it. Its selection-first modal model (selection then action, as in Kakoune) suits me better than Vim's verb-object grammar. Multiple cursors and tree-sitter selections are built in, and LSP works without plugins. Config: [`dotfiles/.config/helix`](dotfiles/.config/helix).
 
 ### Editor - Zed
 
@@ -116,7 +116,7 @@ Config: [`dotfiles/.config/karabiner/karabiner.json`](dotfiles/.config/karabiner
 
 ### Tiling Window Manager - Rectangle
 
-[Rectangle](https://rectangleapp.com/) gives me i3-style tiling on macOS. I tried yabai and Aerospace first; Rectangle won on the boring but decisive point of surviving every macOS update without any SIP gymnastics. Config: [`dotfiles/.config/rectangle/config.json`](dotfiles/.config/rectangle/config.json). Rectangle keeps its live settings in its own preferences plist, so this file is an export - import it from *Preferences -> ... -> Import*, the same way the Stylus and Telegram themes go in.
+[Rectangle](https://rectangleapp.com/) gives me i3-style tiling on macOS. I tried yabai and Aerospace first; Rectangle won because it survives every macOS update and never asks me to disable SIP. Config: [`dotfiles/.config/rectangle/config.json`](dotfiles/.config/rectangle/config.json). Rectangle keeps its live settings in its own preferences plist, so this file is an export - import it from *Preferences -> ... -> Import*, the same way the Stylus and Telegram themes go in.
 
 ## Browser - Zen
 
@@ -127,13 +127,13 @@ Config: [`dotfiles/.config/karabiner/karabiner.json`](dotfiles/.config/karabiner
 - [MetaMask](https://addons.mozilla.org/en-US/firefox/addon/ether-metamask) - Ethereum/EVM wallet, the one every dapp assumes you already have
 - [NordPass](https://addons.mozilla.org/en-US/firefox/addon/nordpass-password-management) - password manager I've stuck with for years; the autofill stays out of the way
 - [NordVPN](https://addons.mozilla.org/en-US/firefox/addon/nordvpn-proxy-extension) - same family, same story
-- [Obsidian Web Clipper](https://addons.mozilla.org/en-US/firefox/addon/web-clipper-obsidian) - clips articles straight into the vault as clean Markdown, no copy-paste dance
+- [Obsidian Web Clipper](https://addons.mozilla.org/en-US/firefox/addon/web-clipper-obsidian) - clips articles straight into the vault as clean Markdown
 - [Phantom](https://addons.mozilla.org/en-US/firefox/addon/phantom-app) - Solana-first multichain wallet; cleaner UX than MetaMask when I'm off EVM
 - [Privacy Badger](https://addons.mozilla.org/en-US/firefox/addon/privacy-badger17) - EFF's heuristic tracker blocker, which pairs well with uBlock without stepping on it
 - [RaindropIo](https://addons.mozilla.org/en-US/firefox/addon/raindropio) - bookmarks with tags, collections, and a UI I don't mind opening
 - [Stylus](https://addons.mozilla.org/en-US/firefox/addon/styl-us) - userstyles, minus the abandonware history of Stylish
 - [uBlock](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin) - the ad blocker. Thank you, Raymond Hill
-- [Vimium](https://addons.mozilla.org/en-US/firefox/addon/vimium-ff) - keyboard navigation on every page; once `f` follows a link for you, the mouse feels slow
+- [Vimium](https://addons.mozilla.org/en-US/firefox/addon/vimium-ff) - keyboard navigation on every page, with `f` to follow a link
 
 `userChrome.css` / `userContent.css` live in [`dotfiles/.config/zen`](dotfiles/.config/zen) and deploy into the active profile's [`chrome/` subfolder](https://www.userchrome.org).
 
@@ -174,7 +174,7 @@ The official Discord client is missing too much for me, so I run [Vesktop](https
 ## Other Apps
 
 - [f.lux](https://justgetflux.com) - warms the display after sunset; I notice right away on a machine that doesn't have it
-- [NordPass](https://nordpass.com) / [NordVPN](https://nordvpn.com) - a password manager and a VPN I've run for years without having to think about either. That's the whole point
+- [NordPass](https://nordpass.com) / [NordVPN](https://nordvpn.com) - a password manager and a VPN I've run for years without having to think about either
 - [DBeaver](https://dbeaver.io) - one client for every database I touch. The Eclipse bones are ugly, but it handles Postgres, MySQL, SQLite, and Mongo without me hunting down a vendor GUI for each
 - [Redis Insight](https://redis.io/insight) - the one exception to DBeaver: Redis's own GUI reads streams, keyspaces, and memory in a way a generic SQL client never quite matches
 - [Tailscale](https://tailscale.com) - WireGuard with the setup pain removed. My NAS, work boxes, and phone all sit on one flat network, and I haven't touched VPN config in years
