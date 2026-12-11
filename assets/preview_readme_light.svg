@@ -1,0 +1,64 @@
+<!--
+  Light-theme twin of preview_readme_dark.svg, same geometry, only colors change.
+  Text clears 4.5:1 and stripes 3:1 on #ffffff and on the #f6f8fa panel.
+  #181818 -> #f6f8fa  panel
+  #2a2a2a -> #d0d7de  panel stroke
+  #e7e5e4 -> #1c1917  text
+  #a8a29e -> #57534e  args
+  #78716c -> #6f6864  dim path
+  #e2cfc6 -> #b27f67  stripe
+  #e6aea0 -> #d26e55  stripe
+  #d4a9ca -> #b973a8  stripe
+  #aa89c2 -> #a07cbb  stripe
+  #df7c7b -> #da6866  stripe
+  #dc99a4 -> #cd6d7d  stripe
+  #d99a6a -> #cb7534  stripe
+  #d4b070 -> #af8335  stripe
+  #8aaf86 -> #50734c  green / stripe
+  #58aea8 -> #499791  stripe
+  #7fb7bd -> #51959c  stripe
+  #49a4bf -> #3d95af  stripe
+  #8da1c7 -> #4e6aa0  blue / stripe
+  #babcd8 -> #8386b9  stripe
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
+  <defs>
+    <clipPath id="panel">
+      <rect x="61" y="200" width="1158" height="392" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <text x="70" y="134" font-size="100" font-weight="700" fill="#1c1917" xml:space="preserve">pivoshenko<tspan fill="#4e6aa0">.dotfiles</tspan></text>
+
+  <rect x="61" y="200" width="1158" height="392" rx="12" fill="#f6f8fa"/>
+  <g clip-path="url(#panel)">
+    <rect x="61" y="200" width="82" height="10" fill="#b27f67"/>
+    <rect x="143" y="200" width="83" height="10" fill="#d26e55"/>
+    <rect x="226" y="200" width="83" height="10" fill="#b973a8"/>
+    <rect x="309" y="200" width="83" height="10" fill="#a07cbb"/>
+    <rect x="392" y="200" width="83" height="10" fill="#da6866"/>
+    <rect x="475" y="200" width="83" height="10" fill="#cd6d7d"/>
+    <rect x="558" y="200" width="83" height="10" fill="#cb7534"/>
+    <rect x="641" y="200" width="83" height="10" fill="#af8335"/>
+    <rect x="724" y="200" width="83" height="10" fill="#50734c"/>
+    <rect x="807" y="200" width="83" height="10" fill="#499791"/>
+    <rect x="890" y="200" width="83" height="10" fill="#51959c"/>
+    <rect x="973" y="200" width="83" height="10" fill="#3d95af"/>
+    <rect x="1056" y="200" width="83" height="10" fill="#4e6aa0"/>
+    <rect x="1139" y="200" width="80" height="10" fill="#8386b9"/>
+  </g>
+  <rect x="61" y="200" width="1158" height="392" rx="12" fill="none" stroke="#d0d7de" stroke-width="2"/>
+
+  <g font-size="32" xml:space="preserve">
+    <text x="96" y="278"><tspan fill="#4e6aa0" font-weight="700">❯</tspan><tspan fill="#1c1917"> dotdrop</tspan><tspan fill="#57534e"> install -p default</tspan></text>
+
+    <text x="128" y="350"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/.config/</tspan><tspan fill="#1c1917">ghostty</tspan></text>
+    <text x="680" y="350"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/.config/</tspan><tspan fill="#1c1917">helix</tspan></text>
+    <text x="128" y="414"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/.config/</tspan><tspan fill="#1c1917">fish</tspan></text>
+    <text x="680" y="414"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/.config/</tspan><tspan fill="#1c1917">zed</tspan></text>
+    <text x="128" y="478"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/.config/</tspan><tspan fill="#1c1917">starship.toml</tspan></text>
+    <text x="680" y="478"><tspan fill="#4e6aa0">-&gt;</tspan><tspan fill="#6f6864"> ~/</tspan><tspan fill="#1c1917">.gitconfig</tspan></text>
+
+    <text x="96" y="550"><tspan fill="#50734c">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</tspan><tspan fill="#50734c" font-weight="700"> done</tspan></text>
+  </g>
+</svg>

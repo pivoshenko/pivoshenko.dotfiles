@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
+  <defs>
+    <clipPath id="panel">
+      <rect x="61" y="200" width="1158" height="392" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <text x="70" y="134" font-size="100" font-weight="700" fill="#e7e5e4" xml:space="preserve">pivoshenko<tspan fill="#8da1c7">.dotfiles</tspan></text>
+
+  <rect x="61" y="200" width="1158" height="392" rx="12" fill="#181818"/>
+  <g clip-path="url(#panel)">
+    <rect x="61" y="200" width="82" height="10" fill="#e2cfc6"/>
+    <rect x="143" y="200" width="83" height="10" fill="#e6aea0"/>
+    <rect x="226" y="200" width="83" height="10" fill="#d4a9ca"/>
+    <rect x="309" y="200" width="83" height="10" fill="#aa89c2"/>
+    <rect x="392" y="200" width="83" height="10" fill="#df7c7b"/>
+    <rect x="475" y="200" width="83" height="10" fill="#dc99a4"/>
+    <rect x="558" y="200" width="83" height="10" fill="#d99a6a"/>
+    <rect x="641" y="200" width="83" height="10" fill="#d4b070"/>
+    <rect x="724" y="200" width="83" height="10" fill="#8aaf86"/>
+    <rect x="807" y="200" width="83" height="10" fill="#58aea8"/>
+    <rect x="890" y="200" width="83" height="10" fill="#7fb7bd"/>
+    <rect x="973" y="200" width="83" height="10" fill="#49a4bf"/>
+    <rect x="1056" y="200" width="83" height="10" fill="#8da1c7"/>
+    <rect x="1139" y="200" width="80" height="10" fill="#babcd8"/>
+  </g>
+  <rect x="61" y="200" width="1158" height="392" rx="12" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+
+  <g font-size="32" xml:space="preserve">
+    <text x="96" y="278"><tspan fill="#8da1c7" font-weight="700">❯</tspan><tspan fill="#e7e5e4"> dotdrop</tspan><tspan fill="#a8a29e"> install -p default</tspan></text>
+
+    <text x="128" y="350"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/.config/</tspan><tspan fill="#e7e5e4">ghostty</tspan></text>
+    <text x="680" y="350"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/.config/</tspan><tspan fill="#e7e5e4">helix</tspan></text>
+    <text x="128" y="414"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/.config/</tspan><tspan fill="#e7e5e4">fish</tspan></text>
+    <text x="680" y="414"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/.config/</tspan><tspan fill="#e7e5e4">zed</tspan></text>
+    <text x="128" y="478"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/.config/</tspan><tspan fill="#e7e5e4">starship.toml</tspan></text>
+    <text x="680" y="478"><tspan fill="#8da1c7">-&gt;</tspan><tspan fill="#78716c"> ~/</tspan><tspan fill="#e7e5e4">.gitconfig</tspan></text>
+
+    <text x="96" y="550"><tspan fill="#8aaf86">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</tspan><tspan fill="#8aaf86" font-weight="700"> done</tspan></text>
+  </g>
+</svg>

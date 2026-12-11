@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://github.com/pivoshenko/pivoshenko.dotfiles">
-    <img alt="pivoshenko.dotfiles - My dotfiles focused on simplicity, modularity and developer happiness" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.dotfiles/main/assets/preview_social_dark.png" width="640" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pivoshenko/pivoshenko.dotfiles/main/assets/preview_readme_dark.svg" />
+      <img alt="pivoshenko.dotfiles - My dotfiles focused on simplicity, modularity and developer happiness" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.dotfiles/main/assets/preview_readme_light.svg" width="640" />
+    </picture>
   </a>
 </p>
 
