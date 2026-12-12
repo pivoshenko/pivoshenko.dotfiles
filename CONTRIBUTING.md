@@ -61,22 +61,22 @@ This project needs a macOS machine with [Homebrew](https://brew.sh), [dotdrop](h
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
-| Command | What it does |
-| ------- | ------------ |
-| `just install` | Runs the full bootstrap, the six recipes below |
-| `just install-brew-packages` | Syncs the `Brewfile`, removing anything unlisted |
-| `just install-dotfiles` | Deploys both dotdrop profiles, overwriting existing files |
-| `just install-fish-plugins` | Installs [Fisher](https://github.com/jorgebucaran/fisher) if missing, then syncs the plugins |
+| Command                       | What it does                                                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `just install`                | Runs the full bootstrap, the six recipes below                                                                              |
+| `just install-brew-packages`  | Syncs the `Brewfile`, removing anything unlisted                                                                            |
+| `just install-dotfiles`       | Deploys both dotdrop profiles, overwriting existing files                                                                   |
+| `just install-fish-plugins`   | Installs [Fisher](https://github.com/jorgebucaran/fisher) if missing, then syncs the plugins                                |
 | `just install-macos-defaults` | Writes the [f.lux](https://justgetflux.com), [Tailscale](https://tailscale.com) and Rex preferences; restart each app after |
-| `just build-bat-cache` | Rebuilds the [`bat`](https://github.com/sharkdp/bat) theme cache |
-| `just link-vault` | Symlinks the iCloud [Obsidian](https://obsidian.md) vault to `~/Vault` |
-| `just format` | Fixes and formats the Python and fish files |
-| `just lint` | Checks the Python and fish files without changing them |
-| `just audit` | Audits the uv dependencies and scans the git history for secrets |
-| `just test` | Runs the [pytest](https://github.com/pytest-dev/pytest) suite |
-| `just check` | Runs `lint`, `audit`, then `test` |
-| `just update` | Upgrades `uv.lock` and realigns `pyproject.toml` to it |
-| `just refresh` | Runs `install`, `update`, `format`, then `check` |
+| `just build-bat-cache`        | Rebuilds the [`bat`](https://github.com/sharkdp/bat) theme cache                                                            |
+| `just link-vault`             | Symlinks the iCloud [Obsidian](https://obsidian.md) vault to `~/Vault`                                                      |
+| `just format`                 | Fixes and formats the Python and fish files                                                                                 |
+| `just lint`                   | Checks the Python and fish files without changing them                                                                      |
+| `just audit`                  | Audits the uv dependencies and scans the git history for secrets                                                            |
+| `just test`                   | Runs the [pytest](https://github.com/pytest-dev/pytest) suite                                                               |
+| `just check`                  | Runs `lint`, `audit`, then `test`                                                                                           |
+| `just update`                 | Upgrades `uv.lock` and realigns `pyproject.toml` to it                                                                      |
+| `just refresh`                | Runs `install`, `update`, `format`, then `check`                                                                            |
 
 This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there, and lints and tests this repository on every change.
 
@@ -121,7 +121,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 - **type** - one of the prefixes from the table below
 - **scope** - the module, command, or area being changed (e.g. `claude`, `brew`, `fish`, `herdr`, `zed`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
-- **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
+- **body** - optional; use it to explain _why_, not _what_; wrap at 72 characters
 
 **Type prefixes**
 
