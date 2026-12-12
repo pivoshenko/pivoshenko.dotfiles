@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pivoshenko/pivoshenko.dotfiles/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
   <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
 </p>
 
@@ -124,7 +123,7 @@ Config: [`dotfiles/.config/karabiner/karabiner.json`](dotfiles/.config/karabiner
 
 ### Tiling Window Manager - Rectangle
 
-[Rectangle](https://rectangleapp.com/) gives me i3-style tiling on macOS. I tried yabai and Aerospace first; Rectangle won because it survives every macOS update and never asks me to disable SIP. Config: [`dotfiles/.config/rectangle/config.json`](dotfiles/.config/rectangle/config.json). Rectangle keeps its live settings in its own preferences plist, so this file is an export - import it from *Preferences -> ... -> Import*, the same way the Stylus and Telegram themes go in.
+[Rectangle](https://rectangleapp.com/) gives me i3-style tiling on macOS. I tried yabai and Aerospace first; Rectangle won because it survives every macOS update and never asks me to disable SIP. Config: [`dotfiles/.config/rectangle/config.json`](dotfiles/.config/rectangle/config.json). Rectangle keeps its live settings in its own preferences plist, so this file is an export - import it from _Preferences -> ... -> Import_, the same way the Stylus and Telegram themes go in.
 
 ## Browser - Zen
 
@@ -147,7 +146,7 @@ Config: [`dotfiles/.config/karabiner/karabiner.json`](dotfiles/.config/karabiner
 
 Per-site styling is handled by [Stylus](https://addons.mozilla.org/en-US/firefox/addon/styl-us). The userstyles export to [`dotfiles/.config/stylus`](dotfiles/.config/stylus) and get imported through the extension's preferences.
 
-Chrome gets the theme as an unpacked extension: [`dotfiles/.config/chrome`](dotfiles/.config/chrome) deploys to `~/.config/chrome/`. Open `chrome://extensions`, enable Developer mode, click *Load unpacked*, and pick `~/.config/chrome`. After a redeploy, hit the reload icon on the theme's card.
+Chrome gets the theme as an unpacked extension: [`dotfiles/.config/chrome`](dotfiles/.config/chrome) deploys to `~/.config/chrome/`. Open `chrome://extensions`, enable Developer mode, click _Load unpacked_, and pick `~/.config/chrome`. After a redeploy, hit the reload icon on the theme's card.
 
 ## Notes - Obsidian
 
@@ -173,7 +172,7 @@ Spotify is customized through [Spicetify](https://github.com/spicetify/cli). The
 
 ### Messenger - Discord
 
-The official Discord client is missing too much for me, so I run [Vesktop](https://github.com/Vencord/Vesktop) instead. Install the Morok theme through *Themes -> Online Themes*:
+The official Discord client is missing too much for me, so I run [Vesktop](https://github.com/Vencord/Vesktop) instead. Install the Morok theme through _Themes -> Online Themes_:
 
 ```css
 @dark https://raw.githubusercontent.com/pivoshenko/pivoshenko.theme/refs/heads/main/themes/dist/discord/morok.theme.css
