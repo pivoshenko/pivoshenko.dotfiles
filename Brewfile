@@ -1,7 +1,5 @@
 # == Taps ==
-tap 'hashicorp/tap', trusted: true
 tap 'pivoshenko/tap', trusted: true
-tap 'terraform-linters/tap', trusted: true
 
 # == Fonts ==
 cask 'font-jetbrains-mono-nerd-font'
@@ -96,9 +94,6 @@ brew 'ripgrep'
 brew 'spicetify-cli'
 brew 'starship'
 brew 'tectonic'
-brew 'hashicorp/tap/terraform'
-cask 'terraform-linters/tap/tflint'
-brew 'trivy'
 brew 'vhs'
 brew 'zizmor'
 brew 'zoxide'

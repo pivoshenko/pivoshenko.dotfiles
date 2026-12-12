@@ -202,9 +202,6 @@ disabled = false
 [swift]
 symbol = " "
 
-[terraform]
-symbol = "󱁢 "
-
 [custom.hcloud]
 description = "Active Hetzner Cloud context"
 command = "hcloud context active"

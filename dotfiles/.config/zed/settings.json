@@ -159,7 +159,6 @@
     "scss": true,
     "sql": true,
     "swift": true,
-    "terraform": true,
     "toml": true,
     "ty": true,
   },
