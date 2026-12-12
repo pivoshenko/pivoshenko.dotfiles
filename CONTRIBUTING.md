@@ -7,7 +7,6 @@
     - [How to Submit an Enhancement](#how-to-submit-an-enhancement)
   - [Code Contributions](#code-contributions)
     - [Local Development](#local-development)
-    - [CI/CD](#cicd)
     - [Branches](#branches)
     - [Commits](#commits)
     - [Pull Requests](#pull-requests)
@@ -35,8 +34,7 @@ Open a bug report and provide the following:
 - Relevant environment details (for example OS, runtime, browser, framework versions)
 - Logs, stack traces, screenshots, or recordings when useful
 
-If the issue is intermittent, describe how often it happens and known triggers.
-If the issue appeared after a change, mention the last known working version or commit if available.
+If the issue is intermittent, describe how often it happens and known triggers. If the issue appeared after a change, mention the last known working version or commit if available.
 
 ## Suggesting Enhancements
 
@@ -59,50 +57,49 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-You need [`just`](https://github.com/casey/just), [Homebrew](https://brew.sh), [dotdrop](https://github.com/deadc0de6/dotdrop), [fish](https://fishshell.com), and [uv](https://docs.astral.sh/uv/) (for the Python linting) on a macOS machine.
+This project needs a macOS machine with [Homebrew](https://brew.sh), [dotdrop](https://github.com/deadc0de6/dotdrop), [fish](https://fishshell.com), [uv](https://docs.astral.sh/uv) (for the Python linting and tests) and [betterleaks](https://github.com/betterleaks/betterleaks) (for the secret scan).
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
 | Command | What it does |
 | ------- | ------------ |
-| `just install` | Runs the full bootstrap: brew packages, dotfiles, fish plugins, `bat` cache, vault link, and the macOS app defaults |
-| `just install-brew-packages` | Installs and upgrades every package in the `Brewfile`, then drops anything no longer listed |
-| `just install-dotfiles` | Deploys both dotdrop profiles (`default` and `me`) from `dotdrop.config.yaml` with `--force` |
-| `just install-fish-plugins` | Bootstraps Fisher if it is missing, then syncs the fish plugins |
-| `just install-macos-defaults` | Writes the f.lux, Tailscale, and Rex preferences with `defaults write`; restart the app to pick them up |
-| `just build-bat-cache` | Rebuilds the `bat` theme cache so the vendored themes are picked up |
-| `just link-vault` | Symlinks the iCloud Obsidian vault to `~/Vault` |
-| `just format` | Applies Ruff's autofixes and formatting to the Python files, and `fish_indent` to the fish files |
-| `just lint` | Checks the Python files with Ruff and ty, and the fish files with `fish_indent --check`, without changing anything |
-| `just audit` | Checks the dependencies for known vulnerabilities (uv) and the git history for leaked secrets (betterleaks). Known false positives are listed in `.betterleaksignore`, new ones take an inline `betterleaks:allow` comment |
-| `just test` | Runs the pytest suite under `tests/` with coverage |
+| `just install` | Runs the full bootstrap, the six recipes below |
+| `just install-brew-packages` | Syncs the `Brewfile`, removing anything unlisted |
+| `just install-dotfiles` | Deploys both dotdrop profiles, overwriting existing files |
+| `just install-fish-plugins` | Installs [Fisher](https://github.com/jorgebucaran/fisher) if missing, then syncs the plugins |
+| `just install-macos-defaults` | Writes the [f.lux](https://justgetflux.com), [Tailscale](https://tailscale.com) and Rex preferences; restart each app after |
+| `just build-bat-cache` | Rebuilds the [`bat`](https://github.com/sharkdp/bat) theme cache |
+| `just link-vault` | Symlinks the iCloud [Obsidian](https://obsidian.md) vault to `~/Vault` |
+| `just format` | Fixes and formats the Python and fish files |
+| `just lint` | Checks the Python and fish files without changing them |
+| `just audit` | Audits the uv dependencies and scans the git history for secrets |
+| `just test` | Runs the [pytest](https://github.com/pytest-dev/pytest) suite |
 | `just check` | Runs `lint`, `audit`, then `test` |
-| `just update` | Upgrades `uv.lock`, then realigns the `pyproject.toml` constraints to it with uv-upsync |
-| `just refresh` | Runs `install` (the full bootstrap), `update`, `format`, then `check` |
+| `just update` | Upgrades `uv.lock` and realigns `pyproject.toml` to it |
+| `just refresh` | Runs `install`, `update`, `format`, then `check` |
 
-1. Fork the repository and clone your fork
-2. Create a branch for your change
-3. Run `just check` and `just install-dotfiles` before opening a pull request, to confirm the files are formatted and the dotdrop templates still render and deploy cleanly
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there, and lints and tests this repository on every change.
+
+1. Fork the repository and clone your fork locally
+2. Create a branch using the naming pattern described below
+3. Make your changes, run `just install-dotfiles` to confirm the dotdrop templates still render and deploy cleanly, then run `just check` before opening a pull request
 
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
 
-### CI/CD
-
-This repository has no GitHub Actions workflows; run the checks above locally before opening a pull request.
+There are no GitHub Actions workflows, so `just check` locally is the whole gate.
 
 ### Branches
 
-Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits.
-The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
+Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits. The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
 
 Examples:
 
 ```
-feat/github-token-refresh
-fix/private-repo-archive-auth
-docs/update-sync-flow-diagram
-refactor/mcps-schema-alignment
+feat/herdr-theme-block
+fix/fish-path-order
+docs/untracked-local-files
+refactor/brewfile-groups
 ```
 
 A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
@@ -122,7 +119,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (for example `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is truly cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `claude`, `brew`, `fish`, `herdr`, `zed`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
@@ -137,7 +134,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 | `test`     | Adding, updating, or fixing tests without changing production code                                      |
 | `chore`    | Maintenance tasks that don't affect source code or tests (dependency bumps, config tweaks, .gitignore)  |
 | `ci`       | Changes to CI/CD configuration and scripts (GitHub Actions, workflows, pipelines)                       |
-| `build`    | Changes to the build system or external dependencies (Cargo.toml, build scripts, Makefile)              |
+| `build`    | Changes to the build system or external dependencies (manifests, build scripts, justfile)               |
 | `perf`     | A code change that improves performance without altering functionality                                  |
 | `style`    | Formatting-only changes (whitespace, semicolons, linting) with no logic changes                         |
 | `design`   | Changes to visual or UI design assets and layout                                                        |
@@ -146,10 +143,10 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(sync): support skills source sub-directory selection
-fix(github): url-encode git refs in API tarball endpoint
-refactor(mcps): align mcps[] schema with skills[]
-docs(config): document browser URL auto-rewriting for --config
+feat(fish): add the cargo bin directory to PATH
+fix(herdr): load the morok theme block
+feat(brew): add betterleaks
+feat(claude): add the statusline git branch segment
 ```
 
 ### Pull Requests

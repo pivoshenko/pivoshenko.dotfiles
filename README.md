@@ -14,11 +14,13 @@
 
 ## Overview
 
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here.
+
 My personal dotfiles. The whole thing leans on three ideas: keep it minimal, keep it consistent, and make every tool look like it belongs to the same family. What's here:
 
 - Brew dependencies (apps, fonts, LSPs) in [`Brewfile`](Brewfile)
 - Apps and tools config in [`dotfiles/.config/`](dotfiles/.config)
-- [Claude Code](https://claude.com/claude-code) setup, `settings.json` and statusline, in [`dotfiles/.claude/`](dotfiles/.claude) (global rules sync via Kasetto, see below)
+- [Claude Code](https://claude.com/claude-code) setup, `settings.json` and statusline, in [`dotfiles/.claude/`](dotfiles/.claude) (global rules sync via [Kasetto](https://github.com/pivoshenko/kasetto), see below)
 - Git, SSH, GPG in [`.gitconfig`](dotfiles/.gitconfig), [`.ssh/`](dotfiles/.ssh), [`.gnupg/`](dotfiles/.gnupg)
 
 ## Main Principles
@@ -40,7 +42,7 @@ Everything is managed with [dotdrop](https://github.com/deadc0de6/dotdrop) and d
 just install
 ```
 
-That runs `brew bundle`, deploys both dotdrop profiles, bootstraps Fisher and the fish plugins, builds the `bat` theme cache, links the vault, and writes the f.lux, Tailscale, and Rex preferences with `defaults write`. Need only one part? Every step is its own recipe - run `just` on its own to see them.
+That runs `brew bundle`, deploys both dotdrop profiles, bootstraps Fisher and the [fish](https://fishshell.com) plugins, builds the `bat` theme cache, links the vault, and writes the f.lux, [Tailscale](https://tailscale.com), and Rex preferences with `defaults write`. Need only one part? Every step is its own recipe - run `just` on its own to see them.
 
 Three files stay untracked and have to be created by hand on a new machine:
 
@@ -49,7 +51,7 @@ Three files stay untracked and have to be created by hand on a new machine:
 - `~/.config/fish/.secrets.fish` - tokens and keys
 
 > [!NOTE]
-> A few things still want a manual step, because the app owns its own settings store rather than reading a file: **Telegram** and **Discord** (theme installs through the app's UI), **Obsidian** (theme picked in appearance settings), **Chrome** (theme loaded as an unpacked extension), **Stylus** and **Rectangle** (import the exported JSON), and **Rex** (theme imported from the Ghostty file). The relevant sections below spell out what to do.
+> A few things still want a manual step, because the app owns its own settings store rather than reading a file: **Telegram** and **Discord** (theme installs through the app's UI), **Obsidian** (theme picked in appearance settings), **Chrome** (theme loaded as an unpacked extension), **[Stylus](https://github.com/openstyles/stylus)** and **Rectangle** (import the exported JSON), and **Rex** (theme imported from the Ghostty file). The relevant sections below spell out what to do.
 
 ## Terminal - Ghostty
 
@@ -181,8 +183,8 @@ The official Discord client is missing too much for me, so I run [Vesktop](https
 
 - [f.lux](https://justgetflux.com) - warms the display after sunset; I notice right away on a machine that doesn't have it
 - [NordPass](https://nordpass.com) / [NordVPN](https://nordvpn.com) - a password manager and a VPN I've run for years without having to think about either
-- [DBeaver](https://dbeaver.io) - one client for every database I touch. The Eclipse bones are ugly, but it handles Postgres, MySQL, SQLite, and Mongo without me hunting down a vendor GUI for each
-- [Redis Insight](https://redis.io/insight) - the one exception to DBeaver: Redis's own GUI reads streams, keyspaces, and memory in a way a generic SQL client never quite matches
+- [DBeaver](https://dbeaver.io) - one client for every database I touch. The Eclipse bones are ugly, but it handles [Postgres](https://www.postgresql.org), MySQL, SQLite, and Mongo without me hunting down a vendor GUI for each
+- [Redis Insight](https://redis.io/insight) - the one exception to DBeaver: [Redis](https://redis.io)'s own GUI reads streams, keyspaces, and memory in a way a generic SQL client never quite matches
 - [Tailscale](https://tailscale.com) - WireGuard with the setup pain removed. My NAS, work boxes, and phone all sit on one flat network, and I haven't touched VPN config in years
 - [Maccy](https://maccy.app) - clipboard-history manager: lightweight, keyboard-driven, and out of the way until I hit the hotkey
 - [Logi Options+](https://www.logitech.com/software/logi-options-plus.html) - per-app buttons and gestures for the Logitech mouse, which is what finally makes the extra thumb buttons worth having
