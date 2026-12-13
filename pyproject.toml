@@ -3,7 +3,7 @@ name = "pivoshenko-dotfiles"
 version = "1.0.0"
 description = "pivoshenko.dotfiles"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 authors = [{ name = "Volodymyr Pivoshenko", email = "contact@pivoshenko.dev" }]
 dependencies = []
 
@@ -19,7 +19,7 @@ tests = [
 ]
 
 [tool.ruff]
-target-version = "py314"
+target-version = "py315"
 line-length = 100
 fix = true
 unsafe-fixes = true
