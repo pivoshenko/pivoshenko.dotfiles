@@ -78,7 +78,7 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just update`                 | Upgrades `uv.lock` and realigns `pyproject.toml` to it                                                                      |
 | `just refresh`                | Runs `install`, `update`, `format`, then `check`                                                                            |
 
-This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there, and lints and tests this repository on every change.
+This repository is a read-only mirror of the maintainer's private monorepository, where every change lands before it syncs here. CI runs there, and lints and tests this repository on every change.
 
 1. Fork the repository and clone your fork locally
 2. Create a branch using the naming pattern described below

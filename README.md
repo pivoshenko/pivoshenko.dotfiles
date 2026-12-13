@@ -13,7 +13,7 @@
 
 ## Overview
 
-This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here.
+This repository is a read-only mirror of the maintainer's private monorepository, where every change lands before it syncs here.
 
 My personal dotfiles. The whole thing leans on three ideas: keep it minimal, keep it consistent, and make every tool look like it belongs to the same family. What's here:
 

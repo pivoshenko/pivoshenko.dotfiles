@@ -5,11 +5,6 @@ description = "pivoshenko.dotfiles"
 readme = "README.md"
 requires-python = ">=3.14"
 authors = [{ name = "Volodymyr Pivoshenko", email = "contact@pivoshenko.dev" }]
-classifiers = [
-  "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
-]
 dependencies = []
 
 [dependency-groups]
