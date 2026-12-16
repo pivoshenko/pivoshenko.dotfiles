@@ -6,6 +6,7 @@ cask 'font-jetbrains-mono-nerd-font'
 cask 'sf-symbols'
 
 # == Applications ==
+cask 'blender'
 cask 'claude'
 cask 'claude-code@latest'
 cask 'cursor-cli'
