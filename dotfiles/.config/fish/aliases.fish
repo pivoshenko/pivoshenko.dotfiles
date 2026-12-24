@@ -19,7 +19,9 @@ alias dpsl="docker ps -l -q"
 alias dx="docker exec -it"
 
 # == External Tools ==
-alias cld='claude'
+alias cld='claude --model opus'
+alias cldh='claude --model haiku'
+alias clds='claude --model sonnet'
 alias ld="lazydocker"
 alias lg="lazygit"
 
