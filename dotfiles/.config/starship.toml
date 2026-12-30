@@ -109,7 +109,7 @@ tag_symbol = "󰊢 "
 tag_disabled = false
 
 [git_metrics]
-disabled = false
+disabled = true
 
 [git_status]
 deleted = "✘ "
